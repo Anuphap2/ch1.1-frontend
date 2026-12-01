@@ -68,7 +68,14 @@ export default defineConfig((/* ctx */) => {
     devServer: {
       // vueDevtools: true,
       // https: true,
-      open: true // opens browser window automatically
+      open: true, // opens browser window automatically
+      proxy: {
+        // ส่งต่อทุก Request ที่ขึ้นต้นด้วย /api ไปยัง Backend Express
+        '/api': {
+          target: 'http://127.0.0.1:3000',
+          changeOrigin: true,
+        }
+      }
     },
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#framework
